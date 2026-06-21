@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fondamentaux de Contrôle de Gestion - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Progression du quiz">
+        <div>
+          <p class="eyebrow">Fondamentaux de Contrôle de Gestion</p>
+          <h1>Quiz d'entraînement</h1>
+        </div>
+        <div class="score-box">
+          <span id="scoreLine">0 / 0</span>
+        </div>
+      </section>
+
+      <section class="meter" aria-label="Avancement">
+        <div id="progressBar"></div>
+      </section>
+
+      <section id="startView" class="start-panel">
+        <div class="start-copy">
+          <p class="eyebrow">Choix du round</p>
+          <h2>Tu veux t'entraîner comment ?</h2>
+          <p>Choisis un mode, puis le quiz tire les questions au hasard dans toute la banque.</p>
+        </div>
+
+        <div class="mode-grid" aria-label="Modes de quiz">
+          <button class="mode-button primary-mode" type="button" data-count="120">
+            <span>Mode examen</span>
+            120 questions
+          </button>
+          <button class="mode-button" type="button" data-count="20">
+            <span>Rapide</span>
+            20 questions
+          </button>
+          <button class="mode-button" type="button" data-count="40">
+            <span>Standard</span>
+            40 questions
+          </button>
+          <button class="mode-button" type="button" data-count="60">
+            <span>Long</span>
+            60 questions
+          </button>
+        </div>
+
+        <form id="customForm" class="custom-form">
+          <label for="customCount">Nombre personnalisé</label>
+          <div class="custom-row">
+            <input id="customCount" type="number" min="1" step="1" value="30">
+            <button class="primary-button" type="submit">Commencer</button>
+          </div>
+          <p id="bankInfo"></p>
+        </form>
+      </section>
+
+      <section id="quizView" class="question-card" hidden>
+        <div class="question-meta">
+          <span id="questionCounter">Question 1 / 120</span>
+        </div>
+
+        <p id="statement" class="statement"></p>
+
+        <div class="answer-grid" aria-label="Réponses">
+          <button id="trueButton" class="answer-button" type="button" data-answer="A">
+            <span>A</span>
+            Vrai
+          </button>
+          <button id="falseButton" class="answer-button" type="button" data-answer="B">
+            <span>B</span>
+            Faux
+          </button>
+        </div>
+
+        <aside id="feedback" class="feedback" hidden>
+          <div class="feedback-head">
+            <strong id="feedbackTitle"></strong>
+            <span id="correctAnswer"></span>
+          </div>
+          <div>
+            <h2>Pourquoi</h2>
+            <p id="whyText"></p>
+          </div>
+          <div>
+            <h2>Principe derrière</h2>
+            <p id="principleText"></p>
+          </div>
+        </aside>
+
+        <div class="actions">
+          <button id="restartButton" class="ghost-button" type="button">Changer de mode</button>
+          <button id="nextButton" class="primary-button" type="button" disabled>Suivante</button>
+        </div>
+      </section>
+
+      <section id="resultView" class="result-panel" hidden>
+        <div class="result-summary">
+          <p class="eyebrow">Round terminé</p>
+          <h2 id="finalScore"></h2>
+          <p id="finalMessage"></p>
+        </div>
+        <div class="result-actions">
+          <button id="retryMistakesButton" class="primary-button" type="button">Refaire les erreurs</button>
+          <button id="newRoundButton" class="ghost-button" type="button">Changer de mode</button>
+        </div>
+        <div id="reviewList" class="review-list" aria-label="Correction complète"></div>
+      </section>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
